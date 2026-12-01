@@ -18,6 +18,7 @@ _EVERY_KEYWORD: dict[str, Any] = {
     "level": 5,
     "classes": {"fighter": 3, "wizard": 2},
     "subclass_slug": "champion",
+    "subclasses": {"fighter": "champion"},
     "ability_scores": {"str": 15, "dex": 14, "con": 13, "int": 12, "wis": 10, "cha": 8},
     "equipment": ("longsword", "shield"),
     "selected_choices": ("background:str+2,con+1",),

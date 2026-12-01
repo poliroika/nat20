@@ -72,6 +72,7 @@ class BuildRequest(BaseModel):
     level: int | None = None
     classes: dict[str, int] | None = None
     subclass_slug: str | None = None
+    subclasses: dict[str, str] = Field(default_factory=dict)
     ability_scores: AbilityScoresModel = Field(default_factory=lambda: AbilityScoresModel())
     equipment: tuple[str, ...] = ()
     selected_choices: tuple[str, ...] = ()

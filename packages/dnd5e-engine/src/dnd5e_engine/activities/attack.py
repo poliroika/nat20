@@ -211,8 +211,15 @@ def resolve_attack(
             and distance_ft <= 5
             and conditions_auto_crit_within_5ft(ctx.target_conditions.get(target.entity_id, []))
         )
+        traits = ctx.caster.combat_traits if weapon is not None else None
+        threshold = traits.weapon_critical if traits else 20
         is_crit, is_hit = _resolve_hit_outcome(
-            natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+            natural,
+            total,
+            effective_ac,
+            activity,
+            auto_crit_on_hit=auto_crit,
+            weapon_critical=threshold,
         )
 
         # SRD 5.2 Bardic Inspiration: "Once within the next hour when the
@@ -227,7 +234,12 @@ def resolve_attack(
             ctx.granted_die_rolls.append(inspiration)
             total += inspiration
             is_crit, is_hit = _resolve_hit_outcome(
-                natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+                natural,
+                total,
+                effective_ac,
+                activity,
+                auto_crit_on_hit=auto_crit,
+                weapon_critical=threshold,
             )
 
         ctx.event_emitter(
@@ -936,6 +948,7 @@ def _resolve_hit_outcome(
     activity: AttackActivity,
     *,
     auto_crit_on_hit: bool = False,
+    weapon_critical: int = 20,
 ) -> tuple[bool, bool]:
     """Derive ``(is_crit, is_hit)`` per SRD §Rolling 1 or 20 / §Making an Attack.
 
@@ -949,7 +962,7 @@ def _resolve_hit_outcome(
     """
     if natural == 1:
         return False, False
-    threshold = activity.attack.critical.threshold or 20
+    threshold = min(activity.attack.critical.threshold or 20, weapon_critical)
     if natural >= threshold:
         return True, True
     is_hit = total >= target_ac
@@ -1022,8 +1035,23 @@ def _apply_on_hit_damage(
         first_type: str | None = None
 
         if activity.damage.include_base and weapon is not None:
+            traits = ctx.caster.combat_traits
+            extra_critical_dice = (
+                traits.extra_melee_critical_dice
+                if is_crit
+                and traits
+                and _is_melee_weapon(weapon)
+                and activity.attack.type.value != "ranged"
+                else 0
+            )
             first_type = _roll_base_weapon_damage(
-                weapon, ctx, by_type, governing_ability, is_crit=is_crit, die_floor=die_floor
+                weapon,
+                ctx,
+                by_type,
+                governing_ability,
+                is_crit=is_crit,
+                die_floor=die_floor,
+                extra_critical_dice=extra_critical_dice,
             )
 
         for part in _stat_block_damage_parts(activity, ctx, weapon):
@@ -1290,6 +1318,7 @@ def _roll_base_weapon_damage(
     *,
     is_crit: bool,
     die_floor: int | None = None,
+    extra_critical_dice: int = 0,
 ) -> str | None:
     """Roll the weapon's base ``damage_parts`` into ``by_type``; return first type.
 
@@ -1350,6 +1379,8 @@ def _roll_base_weapon_damage(
     for index, (part, rolled) in enumerate(zip(parts, rolls, strict=True)):
         if index == 0:
             rolled += flat_addition
+            if extra_critical_dice and (die := re.search(r"d(\d+)", part.dice)):
+                rolled += roll_expr(f"{extra_critical_dice}d{die[1]}", ctx.rng)
             first_type = part.damage_type
         by_type[part.damage_type] += rolled
     return first_type

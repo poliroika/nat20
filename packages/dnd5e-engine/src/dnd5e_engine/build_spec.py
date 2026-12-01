@@ -59,6 +59,7 @@ from dnd5e_engine.rules.character import (
 )
 from dnd5e_engine.rules.choices import MagicInitiatePick, ParsedChoices, parse_selected_choices
 from dnd5e_engine.rules.dice import ability_modifier, proficiency_bonus
+from dnd5e_engine.rules.edition import DEFAULT_RULES, EditionRules
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG, Skill, passive_perception
 from dnd5e_engine.spellcasting import (
     SpellcastingProgression,
@@ -111,6 +112,7 @@ class CharacterBuildSpec(BaseModel):
     class_slug: str = ""
     classes: dict[str, int] = Field(default_factory=dict)
     subclass_slug: str | None = None
+    subclasses: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
     level: int = Field(ge=1, le=20, default=1)
     ability_scores: AbilityScores = Field(default_factory=AbilityScores)
     equipment: tuple[str, ...] = ()
@@ -214,6 +216,7 @@ def make_build_spec(
     level: int | None = None,
     classes: Mapping[str, int] | None = None,
     subclass_slug: str | None = None,
+    subclasses: Mapping[str, str] | None = None,
     ability_scores: dict[str, int] | None = None,
     equipment: tuple[str, ...] = (),
     selected_choices: tuple[str, ...] = (),
@@ -227,6 +230,7 @@ def make_build_spec(
     payload: dict[str, Any] = {
         "species_slug": species_slug,
         "subclass_slug": subclass_slug,
+        "subclasses": dict(subclasses or {}),
         "ability_scores": _normalize_abilities(ability_scores or {}),
         "equipment": equipment,
         "selected_choices": selected_choices,
@@ -247,15 +251,84 @@ def make_build_spec(
 
 
 def _progressions(
-    classes: Mapping[str, int], loader: AssetLoader
+    classes: Mapping[str, int], loader: AssetLoader, subclasses: Sequence[tuple[Subclass, int]] = ()
 ) -> dict[str, tuple[SpellcastingProgression, int]]:
     out: dict[str, tuple[SpellcastingProgression, int]] = {}
+    schools = {sub.class_identifier: sub.spellcasting for sub, _ in subclasses}
     for slug, lvl in classes.items():
         cls = loader.get_class(slug)
         if cls is None:
             raise ValueError(f"unknown class: {slug!r}")
-        out[slug] = (cast(SpellcastingProgression, str(cls.spellcasting.progression)), lvl)
+        spellcasting = cls.spellcasting
+        if spellcasting.progression == "none" and slug in schools:
+            spellcasting = schools[slug]
+        out[slug] = (cast(SpellcastingProgression, str(spellcasting.progression)), lvl)
     return out
+
+
+def _edition_spell_slots(
+    progressions: dict[str, tuple[SpellcastingProgression, int]],
+    classes: Mapping[str, Class],
+    subclasses: Sequence[tuple[Subclass, int]],
+    rules: EditionRules,
+) -> dict[int, int]:
+    if not rules.combine_spellcasters:
+        return slots_for_caster_level(multiclass_caster_level(progressions))
+    subclass_tables = {
+        sub.class_identifier: sub.spell_slots_by_level
+        for sub, _ in subclasses
+        if sub.spell_slots_by_level
+    }
+    casters = {}
+    for slug, (progression, level) in progressions.items():
+        if progression in {"none", "pact"}:
+            continue
+        table = subclass_tables.get(slug, classes[slug].spell_slots_by_level)
+        if not table or table.get(level):
+            casters[slug] = progression, level, table
+    if len(casters) == 1:
+        progression, level, table = next(iter(casters.values()))
+        if table:
+            return dict(enumerate(table[level], start=1))
+        return slots_for_caster_level(multiclass_caster_level({"class": (progression, level)}))
+    contributions = [(p, level) for p, level, _ in casters.values()]
+    half = sum(level // 2 for p, level in contributions if p == "half")
+    if rules.half_round_up:
+        half = sum((level + 1) // 2 for p, level in contributions if p == "half")
+    others = {str(i): (p, level) for i, (p, level) in enumerate(contributions) if p != "half"}
+    return slots_for_caster_level(half + multiclass_caster_level(others))
+
+
+def _grant_spells(
+    spec: CharacterBuildSpec,
+    species: Species,
+    classes: Mapping[str, Class],
+    subclasses: Sequence[tuple[Subclass, int]],
+    loader: AssetLoader,
+    known: dict[str, SpellcastingAbility],
+) -> list[str]:
+    innate = []
+    sources = [(species, spec.level, species.spell_ability)]
+    sources.extend(
+        (cls, spec.classes[slug], cls.spellcasting.ability) for slug, cls in classes.items()
+    )
+    sources.extend(
+        (sub, level, sub.spellcasting.ability or classes[sub.class_identifier].spellcasting.ability)
+        for sub, level in subclasses
+    )
+    for owner, level, ability in sources:
+        if ability not in ("int", "wis", "cha"):
+            continue
+        for grant in owner.granted_features:
+            if grant.ref_type != "spell" or grant.optional or grant.level > level:
+                continue
+            spell = loader.get_spell(grant.slug)
+            if spell is None:
+                continue
+            known.setdefault(grant.slug, ability)
+            if owner is species and spell.level:
+                innate.append(grant.slug)
+    return innate
 
 
 def derive_multiclass_slots(
@@ -360,29 +433,49 @@ def _species(slug: str, loader: AssetLoader) -> Species:
     return species
 
 
-def _subclass(
-    spec: CharacterBuildSpec, class_docs: Mapping[str, Class], loader: AssetLoader
-) -> tuple[Subclass | None, int]:
-    """The subclass and its owning class's level. SRD 5.2 grants a subclass at
-    the class's ``Subclass`` advancement level, so naming one earlier is not a
-    legal build; a multiclass subclass may belong to any class taken."""
-    if spec.subclass_slug is None:
-        return None, 0
-    sub = loader.get_subclass(spec.subclass_slug)
-    if sub is None:
-        raise ValueError(f"unknown subclass: {spec.subclass_slug!r}")
-    owner = sub.class_identifier
-    if owner not in spec.classes:
+def _subclasses(
+    spec: CharacterBuildSpec,
+    class_docs: Mapping[str, Class],
+    loader: AssetLoader,
+    rules: EditionRules,
+) -> list[tuple[Subclass, int]]:
+    picks = dict(spec.subclasses)
+    if spec.subclass_slug is not None:
+        legacy = loader.get_subclass(spec.subclass_slug)
+        if legacy is None:
+            raise ValueError(f"unknown subclass: {spec.subclass_slug!r}")
+        owner = legacy.class_identifier
+        if owner not in spec.classes:
+            raise ValueError(
+                f"subclass {spec.subclass_slug!r} is not a subclass of any of "
+                f"{sorted(spec.classes)}"
+            )
+        if picks.setdefault(owner, spec.subclass_slug) != spec.subclass_slug:
+            raise ValueError(f"conflicting subclasses for {owner}")
+    unknown_owners = picks.keys() - spec.classes.keys()
+    if unknown_owners:
         raise ValueError(
-            f"subclass {spec.subclass_slug!r} is not a subclass of any of {sorted(spec.classes)}"
+            f"subclasses selected for classes not in the build: {sorted(unknown_owners)}"
         )
-    gate = subclass_gate_level(class_docs[owner])
-    level = spec.classes[owner]
-    if gate is not None and level < gate:
-        raise ValueError(
-            f"subclass {spec.subclass_slug!r} needs {owner} level {gate}; the build has {level}"
-        )
-    return sub, level
+    resolved = []
+    for owner, level in spec.classes.items():
+        gate = subclass_gate_level(class_docs[owner])
+        if owner not in picks:
+            if rules.require_subclass and gate is not None and level >= gate:
+                raise ValueError(f"choose a subclass for {class_docs[owner].name}")
+            continue
+        slug = picks[owner]
+        sub = loader.get_subclass(slug)
+        if sub is None:
+            raise ValueError(f"unknown subclass: {slug!r}")
+        if sub.class_identifier != owner:
+            raise ValueError(f"subclass {slug!r} does not belong to {owner}")
+        if gate is None:
+            raise ValueError(f"class {owner!r} has no subclass advancement")
+        if level < gate:
+            raise ValueError(f"subclass {slug!r} needs {owner} level {gate}; the build has {level}")
+        resolved.append((sub, level))
+    return resolved
 
 
 def _always_on_changes(features: Sequence[str], loader: AssetLoader) -> list[PassiveEffectChange]:
@@ -468,9 +561,13 @@ def _choice_options(level_sources: Sequence[_LeveledSource]) -> dict[str, str]:
     return options
 
 
-def _split_picks(picks: Sequence[str], options: Mapping[str, str]) -> tuple[list[str], list[str]]:
+def _split_picks(
+    picks: Sequence[str], options: Mapping[str, str]
+) -> tuple[list[str], list[str], list[str]]:
     features: list[str] = []
     feats: list[str] = []
+    spells: list[str] = []
+    groups = {"feature": features, "feat": feats, "spell": spells, "equipment": features}
     for slug in picks:
         ref_type = options.get(slug)
         if ref_type is None:
@@ -478,8 +575,8 @@ def _split_picks(picks: Sequence[str], options: Mapping[str, str]) -> tuple[list
                 f"selected_choices pick {slug!r} is not an option of any feature choice "
                 "this build has reached"
             )
-        (feats if ref_type == "feat" else features).append(slug)
-    return features, feats
+        groups[ref_type].append(slug)
+    return features, feats, spells
 
 
 def _asi_slot(
@@ -516,6 +613,7 @@ def _ability_scores(
     spec: CharacterBuildSpec,
     choices: ParsedChoices,
     class_docs: Mapping[str, Class],
+    species: Species,
     background: Background | None,
     used: set[tuple[str, int]],
 ) -> dict[AbilityName, int]:
@@ -523,6 +621,24 @@ def _ability_scores(
     scores = cast(dict[AbilityName, int], spec.ability_scores.model_dump())
     if spec.ability_score_method is not None:
         validate_ability_score_method(scores, spec.ability_score_method)
+    if species.ability_increases:
+        increases = {
+            ABILITY_NAME_BY_CODE[key]: value for key, value in species.ability_increases.items()
+        }
+        scores = apply_ability_increases(scores, increases, source=species.name)
+    options = species.ability_options
+    if options is not None or choices.species is not None:
+        if options is None:
+            raise ValueError(f"{species.name}: no flexible ability increases")
+        increases = choices.species or {}
+        validate_increase_budget(
+            increases,
+            allowed={ABILITY_NAME_BY_CODE[code] for code in options.options},
+            points=options.points,
+            cap=options.cap,
+            source=species.name,
+        )
+        scores = apply_ability_increases(scores, increases, source=species.name)
     if choices.background is not None:
         if background is None:
             raise ValueError("a background: choice needs background_slug")
@@ -731,7 +847,9 @@ def _ac_mode(
     )
 
 
-def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedSheet:
+def derive_sheet(
+    spec: CharacterBuildSpec, *, loader: AssetLoader, rules: EditionRules = DEFAULT_RULES
+) -> DerivedSheet:
     """Derive the character sheet a ``CharacterBuildSpec`` describes (SRD 5.2
     Character Creation, Level Advancement and Multiclassing).
 
@@ -741,18 +859,20 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     choices = parse_selected_choices(spec.selected_choices)
     class_docs = _class_docs(spec.classes, loader)
     species = _species(spec.species_slug, loader)
-    subclass, subclass_level = _subclass(spec, class_docs, loader)
+    subclasses = _subclasses(spec, class_docs, loader, rules)
     background = _background(spec.background_slug, loader)
     level_sources: list[_LeveledSource] = [
         *((class_docs[slug], level) for slug, level in spec.classes.items()),
-        (subclass, subclass_level),
+        *subclasses,
         (species, spec.level),
     ]
-    picked_features, picked_feats = _split_picks(choices.picks, _choice_options(level_sources))
+    picked_features, picked_feats, picked_spells = _split_picks(
+        choices.picks, _choice_options(level_sources)
+    )
     features = list(dict.fromkeys([*leveled_feature_slugs(level_sources), *picked_features]))
     changes = _always_on_changes(features, loader)
     used_asi_slots: set[tuple[str, int]] = set()
-    scores = _ability_scores(spec, choices, class_docs, background, used_asi_slots)
+    scores = _ability_scores(spec, choices, class_docs, species, background, used_asi_slots)
     origin_feats = [*_background_feats(background, loader), *picked_feats]
     feats = [
         *origin_feats,
@@ -762,6 +882,15 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     ]
     _check_repeats(feats, loader)
     spell_abilities, slotless_casts = _magic_initiate_spells(choices.magic_initiate, feats, loader)
+    if rules.grant_catalog_spells:
+        racial_spells = _grant_spells(
+            spec, species, class_docs, subclasses, loader, spell_abilities
+        )
+        slotless_casts = tuple(dict.fromkeys((*slotless_casts, *racial_spells)))
+        for slug in picked_spells:
+            if not species.spell_ability or loader.get_spell(slug) is None:
+                raise ValueError(f"{species.name}: invalid innate spell {slug}")
+            spell_abilities[slug] = species.spell_ability
     modifiers = {name: ability_modifier(score) for name, score in scores.items()}
     pb = proficiency_bonus(spec.level)
     grants = proficiency_grants(
@@ -770,7 +899,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
                 (class_docs[slug], level, "primary" if index == 0 else "secondary")
                 for index, (slug, level) in enumerate(spec.classes.items())
             ),
-            (subclass, subclass_level, None),
+            *((subclass, level, None) for subclass, level in subclasses),
             (species, spec.level, None),
         ]
     )
@@ -793,6 +922,11 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         trait_grants=species.trait_grants,
         species_senses=species.senses,
         species_base_speed=walk,
+    )
+    progressions = _progressions(spec.classes, loader, subclasses)
+    spell_slots = _edition_spell_slots(progressions, class_docs, subclasses, rules)
+    pact_levels = sum(
+        level for progression, level in progressions.values() if progression == "pact"
     )
     if passive.skipped_keys:
         _log.debug(
@@ -831,8 +965,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         feats=tuple(feats),
         spell_abilities=spell_abilities,
         slotless_casts=slotless_casts,
-        spell_slots=derive_multiclass_slots(spec.classes, loader=loader),
-        pact_slots=derive_multiclass_pact_slots(spec.classes, loader=loader),
+        spell_slots=spell_slots,
+        pact_slots=derive_pact_slots(pact_levels) if pact_levels else {},
         hp_max=_hit_points(spec, die_sizes, modifiers["constitution"], changes),
         hit_dice=hit_dice_pool(spec.classes, die_sizes),
         ac=armor_class(

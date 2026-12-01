@@ -7,7 +7,13 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from dnd5e_srd_data.schema.advancement import AdvancementEntry
-from dnd5e_srd_data.schema.common import Activity, PassiveEffect, Provenance, ReviewState
+from dnd5e_srd_data.schema.common import (
+    Activity,
+    CombatTraits,
+    PassiveEffect,
+    Provenance,
+    ReviewState,
+)
 
 FeatureType = Literal["class_feature", "subclass_feature", "species_trait"]
 
@@ -54,6 +60,7 @@ class Feature(BaseModel):
     name: str
     description: str = ""
     feature_type: FeatureType
+    combat: CombatTraits | None = Field(default=None, exclude_if=lambda value: value is None)
     foundry_id: str = ""
     source_slug: str = ""
     activities: list[Activity] = Field(default_factory=list)

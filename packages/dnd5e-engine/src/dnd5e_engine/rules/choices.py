@@ -75,6 +75,7 @@ class ParsedChoices:
     feats: tuple[FeatPick, ...] = ()
     picks: tuple[str, ...] = ()
     magic_initiate: tuple[MagicInitiatePick, ...] = ()
+    species: dict[AbilityName, int] | None = None
 
 
 def _skill(raw: str, token: str) -> Skill:
@@ -153,6 +154,7 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     picks: list[str] = []
     magic_initiate: list[MagicInitiatePick] = []
     background: dict[AbilityName, int] | None = None
+    species: dict[AbilityName, int] | None = None
     for token in tokens:
         kind, sep, rest = token.partition(":")
         if not sep:
@@ -167,6 +169,10 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
             if background is not None:
                 raise ValueError(f"selected_choices token {token!r}: more than one background")
             background = _increases(rest, token)
+        elif kind == "species":
+            if species is not None:
+                raise ValueError(f"selected_choices token {token!r}: more than one species choice")
+            species = _increases(rest, token)
         elif kind in ("asi", "feat"):
             parts = token.split(":")
             if len(parts) != 4:
@@ -211,6 +217,7 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
         tuple(feats),
         tuple(picks),
         tuple(magic_initiate),
+        species,
     )
 
 

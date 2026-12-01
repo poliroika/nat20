@@ -129,6 +129,14 @@ class DamagePart(BaseModel, frozen=True):
     damage_type: str  # "slashing", "fire", etc. — open vocab from SRD
 
 
+class CombatTraits(BaseModel, frozen=True):
+    """Always-on combat modifiers contributed by an owned feature."""
+
+    weapon_critical: int = Field(default=20, ge=2, le=20)
+    extra_melee_critical_dice: int = Field(default=0, ge=0, le=10)
+    initiative_bonus: int | None = None
+
+
 # ---------------------------------------------------------------------------
 # Activity discriminator enum (convenience re-export). Each per-kind class
 # uses a ``Literal[...]`` value for its ``kind`` discriminator; pydantic v2's

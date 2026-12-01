@@ -163,6 +163,7 @@ def feature_owners(
     species_slug: str | None,
     level: int,
     loader: AssetLoader,
+    subclasses: Mapping[str, str] | None = None,
 ) -> list[tuple[str, Class | Subclass | Species, int]]:
     """Every document that grants features to a character, with the level it
     is read at. SRD 5.2 Multiclassing: "When you gain a new level in a class, you
@@ -176,8 +177,13 @@ def feature_owners(
             owners.append((slug, cls, class_level))
     if subclass_slug:
         subclass = loader.get_subclass(subclass_slug)
-        if subclass is not None:
+        if subclass is not None and subclass.class_identifier not in (subclasses or {}):
             owners.append((subclass_slug, subclass, classes.get(subclass.class_identifier, level)))
+    for owner, class_level in classes.items():
+        slug = (subclasses or {}).get(owner)
+        subclass = loader.get_subclass(slug) if slug else None
+        if subclass is not None and subclass.class_identifier == owner:
+            owners.append((subclass.slug, subclass, class_level))
     if species_slug:
         species = loader.get_species(species_slug)
         if species is not None:
@@ -193,6 +199,7 @@ def build_scale_values(
     level: int,
     loader: AssetLoader,
     classes: Mapping[str, int] | None = None,
+    subclasses: Mapping[str, str] | None = None,
 ) -> dict[str, int | str]:
     """Pre-resolve every ScaleValue on the caster's owner docs at ``level``.
 
@@ -222,6 +229,7 @@ def build_scale_values(
     owners = feature_owners(
         classes=class_levels,
         subclass_slug=subclass_slug,
+        subclasses=subclasses,
         species_slug=species_slug,
         level=level,
         loader=loader,

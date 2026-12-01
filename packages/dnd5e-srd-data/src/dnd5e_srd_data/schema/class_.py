@@ -82,6 +82,9 @@ class Class(BaseModel):
     spellcasting: Spellcasting
     starting_equipment: list[dict[str, Any]] = Field(default_factory=list)
     """Ordered Foundry groups, item references, quantities and alternatives."""
+    spell_slots_by_level: dict[int, list[int]] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
     wealth: str = ""
     """Starting wealth roll (e.g. ``5d4 * 10``). Foundry ships it as a free
     string; a consumer parses it if needed."""
@@ -117,6 +120,9 @@ class Subclass(BaseModel):
     """``system.classIdentifier`` — names the parent class via its identifier
     (e.g. ``fighter`` for Champion)."""
     spellcasting: Spellcasting
+    spell_slots_by_level: dict[int, list[int]] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
     advancement: list[AdvancementEntry] = Field(default_factory=list)
     granted_features: list[GrantRef] = Field(default_factory=list)
     feature_choices: list[FeatureChoice] = Field(default_factory=list)

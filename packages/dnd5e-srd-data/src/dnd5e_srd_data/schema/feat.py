@@ -24,7 +24,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-from dnd5e_srd_data.schema.common import Activity, Provenance, ReviewState
+from dnd5e_srd_data.schema.common import Activity, CombatTraits, Provenance, ReviewState
 
 
 class FeatCategory(StrEnum):
@@ -51,6 +51,7 @@ class FeatPrerequisite(BaseModel, frozen=True):
 
 class Feat(BaseModel):
     slug: str
+    combat: CombatTraits | None = Field(default=None, exclude_if=lambda value: value is None)
     name: str
     description: str
     category: FeatCategory

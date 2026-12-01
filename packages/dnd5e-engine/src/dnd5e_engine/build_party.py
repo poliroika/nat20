@@ -8,13 +8,38 @@ pinned on ``CombatInstance``) override it. See ``build_party_member``.
 from __future__ import annotations
 
 from dnd5e_srd_data.loader import AssetLoader
+from dnd5e_srd_data.schema.common import CombatTraits
 
 from dnd5e_engine.build_spec import CharacterBuildSpec, CombatInstance, derive_sheet
+from dnd5e_engine.rules.choices import parse_selected_choices
+from dnd5e_engine.rules.edition import DEFAULT_RULES, EditionRules
 from dnd5e_engine.specs import PartyMemberSpec
 
 
+def _combat_traits(
+    features: tuple[str, ...], feats: tuple[str, ...], loader: AssetLoader
+) -> CombatTraits | None:
+    docs = [
+        *(loader.get_feature(slug) for slug in features),
+        *(loader.get_feat(slug) for slug in feats),
+    ]
+    traits = [doc.combat for doc in docs if doc and doc.combat]
+    if not traits:
+        return None
+    initiative = [trait.initiative_bonus for trait in traits if trait.initiative_bonus is not None]
+    return CombatTraits(
+        weapon_critical=min(trait.weapon_critical for trait in traits),
+        extra_melee_critical_dice=sum(trait.extra_melee_critical_dice for trait in traits),
+        initiative_bonus=sum(initiative) if initiative else None,
+    )
+
+
 def build_party_member(
-    build_spec: CharacterBuildSpec, instance: CombatInstance, *, loader: AssetLoader
+    build_spec: CharacterBuildSpec,
+    instance: CombatInstance,
+    *,
+    loader: AssetLoader,
+    rules: EditionRules = DEFAULT_RULES,
 ) -> PartyMemberSpec:
     """Resolve a build spec plus a combat instance into a ``PartyMemberSpec``.
 
@@ -31,9 +56,16 @@ def build_party_member(
     the level 1 spells cast once without a slot. Raises ``ValueError`` for an
     invalid build (see ``derive_sheet``).
     """
-    sheet = derive_sheet(build_spec, loader=loader)
+    sheet = derive_sheet(build_spec, loader=loader, rules=rules)
     hp_max = sheet.hp_max if instance.hp_max is None else instance.hp_max
     scores = sheet.ability_scores
+    feature_picks = ()
+    if rules.grant_catalog_spells:
+        feature_picks = tuple(
+            slug
+            for slug in parse_selected_choices(build_spec.selected_choices).picks
+            if slug in sheet.features
+        )
     member = PartyMemberSpec(
         entity_id=instance.entity_id,
         name=instance.name,
@@ -61,10 +93,13 @@ def build_party_member(
         class_slug=build_spec.class_slug,
         classes=dict(build_spec.classes),
         subclass_slug=build_spec.subclass_slug,
+        subclasses=build_spec.subclasses,
         species_slug=build_spec.species_slug,
         base_speed=sheet.base_speed if instance.base_speed is None else instance.base_speed,
         equipment=build_spec.equipment,
         feats=sheet.feats,
+        feature_picks=feature_picks,
+        combat_traits=_combat_traits(sheet.features, sheet.feats, loader),
         damage_resistances=list(sheet.damage_resistances),
         damage_immunities=list(sheet.damage_immunities),
         condition_immunities=list(sheet.condition_immunities),

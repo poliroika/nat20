@@ -18,6 +18,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from dnd5e_srd_data.schema.advancement import AdvancementEntry
+from dnd5e_srd_data.schema.background import Ability, BackgroundAbilityChoice
 from dnd5e_srd_data.schema.common import (
     Movement,
     Provenance,
@@ -66,6 +67,15 @@ class Species(BaseModel):
     Size entry default to MEDIUM (matches the SRD)."""
     movement: Movement
     senses: Senses
+    ability_increases: dict[Ability, int] = Field(
+        default_factory=dict, exclude_if=lambda value: not value
+    )
+    ability_options: BackgroundAbilityChoice | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
+    spell_ability: Literal["int", "wis", "cha", ""] = Field(
+        default="", exclude_if=lambda value: not value
+    )
     languages: list[str] = Field(default_factory=list)
     """Derived from ``Trait`` advancement entries with grants matching
     ``languages:standard:<name>`` / ``languages:exotic:<name>``. Order

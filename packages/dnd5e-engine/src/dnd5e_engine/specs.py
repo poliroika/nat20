@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Literal
 
+from dnd5e_srd_data.schema.common import CombatTraits
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from dnd5e_engine.activities.passive_stats import CombatantMovementModes, CombatantSenses
@@ -153,6 +154,7 @@ class PartyMemberSpec(BaseModel):
     # on it. ``None`` for non-classed entities, fixtures, and PCs a host
     # records without a subclass.
     subclass_slug: str | None = None
+    subclasses: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
     # SRD §Species — species slug (e.g. ``"orc"``, ``"dragonborn"``). Carried
     # across to the live ``Combatant`` so species-feature activities resolve
     # through the USE_FEATURE repertoire gate and species @scale tables resolve.
@@ -173,6 +175,8 @@ class PartyMemberSpec(BaseModel):
     # reaches combat through ``spell_abilities`` and ``slotless_casts``. Other
     # feats are recorded, not applied.
     feats: tuple[str, ...] = ()
+    feature_picks: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    combat_traits: CombatTraits | None = Field(default=None, exclude_if=lambda value: value is None)
     # One Fighting Style feat for a hand-built spec; merged with any in ``feats``.
     fighting_style: FightingStyle | None = None
     # The reach this PC's opportunity attack threatens when it makes an Unarmed

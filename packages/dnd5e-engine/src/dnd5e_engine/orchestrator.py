@@ -7714,12 +7714,13 @@ def _pc_condition_immunities(pc: PartyMemberSpec) -> list[str]:
     """
     immunities = list(pc.condition_immunities)
     classes = _class_levels(pc)
-    if not (classes or pc.subclass_slug or pc.species_slug):
+    if not (classes or pc.subclass_slug or pc.subclasses or pc.species_slug):
         return immunities
     loader = get_lib_loader()
     owners = feature_owners(
         classes=classes,
         subclass_slug=pc.subclass_slug,
+        subclasses=pc.subclasses,
         species_slug=pc.species_slug,
         level=pc.character_level,
         loader=loader,
@@ -7824,6 +7825,9 @@ def _build_pc_combatants(
                 worn_armor=worn_armor,
                 shield_equipped=shield_equipped,
                 subclass_slug=pc.subclass_slug,
+                subclasses=pc.subclasses,
+                feature_picks=pc.feature_picks,
+                combat_traits=pc.combat_traits,
                 species_slug=pc.species_slug,
                 save_proficiencies=list(pc.save_proficiencies),
                 skill_proficiencies=list(pc.skill_proficiencies),
@@ -8152,8 +8156,12 @@ def _initiative_bonus(spec: PartyMemberSpec | EncounterMemberSpec) -> int:
     """SRD 5.2 Alert: "When you roll Initiative, you can add your Proficiency
     Bonus to the roll." Only an engine-rolled Initiative reaches here: a host
     that rolls its own adds the bonus itself."""
-    if isinstance(spec, PartyMemberSpec) and _ALERT in spec.feats:
-        return proficiency_bonus(spec.character_level)
+    if isinstance(spec, PartyMemberSpec):
+        fixed = spec.combat_traits.initiative_bonus if spec.combat_traits else None
+        if fixed is not None:
+            return fixed
+        if _ALERT in spec.feats:
+            return proficiency_bonus(spec.character_level)
     return 0
 
 
@@ -8439,6 +8447,7 @@ def _scale_values_of(c: Combatant) -> dict[str, int | str]:
     return build_scale_values(
         class_slug=c.class_slug,
         subclass_slug=c.subclass_slug,
+        subclasses=c.subclasses,
         species_slug=c.species_slug,
         level=c.character_level,
         loader=get_lib_loader(),
@@ -8462,11 +8471,14 @@ def _granted_feature_slugs(caster: Combatant) -> frozenset[str]:
     owners = feature_owners(
         classes=_class_levels(caster),
         subclass_slug=caster.subclass_slug,
+        subclasses=caster.subclasses,
         species_slug=caster.species_slug,
         level=caster.character_level,
         loader=get_lib_loader(),
     )
-    return frozenset(leveled_feature_slugs([(doc, level) for _, doc, level in owners]))
+    return frozenset(leveled_feature_slugs([(doc, level) for _, doc, level in owners])).union(
+        caster.feature_picks
+    )
 
 
 # The kinds of a ``special``-activation activity that costs nothing: it only

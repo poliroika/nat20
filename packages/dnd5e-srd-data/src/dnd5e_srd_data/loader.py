@@ -266,6 +266,17 @@ class OverlayAssetLoader:
         return (key in self._base) or (key in self._overlay)
 
 
+def parse_item(raw: Mapping[str, Any]) -> Item | Weapon | Armor | MagicItem:
+    kind = raw.get("item_kind", "item")
+    if kind == "weapon":
+        return Weapon.model_validate(raw)
+    if kind == "armor":
+        return Armor.model_validate(raw)
+    if kind == "magic_item":
+        return MagicItem.model_validate(raw)
+    return Item.model_validate(raw)
+
+
 class BundledAssetLoader:
     """Reads canonical/<category>/<slug>.json on demand. Lazy per-slug.
 
@@ -294,19 +305,7 @@ class BundledAssetLoader:
 
     def get_item(self, slug: str) -> Item | Weapon | Armor | MagicItem | None:
         raw = self._load_json("items", slug)
-        if raw is None:
-            return None
-        # Explicit ``item_kind`` discriminator is authoritative; canonical
-        # always writes it via the schema default. Default to ``"item"`` so
-        # any legacy JSON without the field deserializes as a plain Item.
-        kind = raw.get("item_kind", "item")
-        if kind == "weapon":
-            return Weapon.model_validate(raw)
-        if kind == "armor":
-            return Armor.model_validate(raw)
-        if kind == "magic_item":
-            return MagicItem.model_validate(raw)
-        return Item.model_validate(raw)
+        return parse_item(raw) if raw is not None else None
 
     def get_weapon(self, slug: str) -> Weapon | None:
         candidate = self.get_item(slug)

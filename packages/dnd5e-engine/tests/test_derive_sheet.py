@@ -36,6 +36,32 @@ def test_subclass_of_a_class_not_taken_is_rejected() -> None:
         _sheet(classes={"wizard": 3}, subclass_slug="champion")
 
 
+def test_each_class_grants_its_own_subclass_features() -> None:
+    sheet = _sheet(
+        classes={"fighter": 7, "wizard": 3},
+        subclasses={"wizard": "evoker", "fighter": "champion"},
+    )
+    assert {"improved-critical", "additional-fighting-style", "potent-cantrip"} <= set(
+        sheet.features
+    )
+    assert "sculpt-spells" not in sheet.features
+
+
+@pytest.mark.parametrize(
+    ("classes", "subclasses", "message"),
+    [
+        ({"fighter": 8, "wizard": 2}, {"wizard": "evoker"}, "needs wizard level 3"),
+        ({"fighter": 3, "wizard": 3}, {"fighter": "evoker"}, "does not belong to fighter"),
+        ({"fighter": 3}, {"wizard": "evoker"}, "classes not in the build"),
+    ],
+)
+def test_subclass_map_validates_each_owner(
+    classes: dict[str, int], subclasses: dict[str, str], message: str
+) -> None:
+    with pytest.raises(ValueError, match=message):
+        _sheet(classes=classes, subclasses=subclasses)
+
+
 def test_level3_build_without_a_subclass_is_allowed() -> None:
     assert _sheet(classes={"fighter": 5}).proficiency_bonus == 3
 

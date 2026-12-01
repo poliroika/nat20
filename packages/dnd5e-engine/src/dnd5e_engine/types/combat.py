@@ -14,6 +14,7 @@ from dataclasses import field as dc_field
 from enum import StrEnum
 from typing import Any, Literal
 
+from dnd5e_srd_data.schema.common import CombatTraits
 from dnd5e_srd_data.schema.monster import MonsterTraitMechanic
 from pydantic import BaseModel, Field, model_validator
 
@@ -210,6 +211,8 @@ class Combatant(BaseModel):
     # the attack resolver applies Savage Attacker and Grappler from it. Empty
     # for monsters.
     feats: tuple[str, ...] = ()
+    feature_picks: tuple[str, ...] = Field(default=(), exclude_if=lambda value: not value)
+    combat_traits: CombatTraits | None = Field(default=None, exclude_if=lambda value: value is None)
     # SRD 5.2 armor worn and Shield wielded, from ``PartyMemberSpec.equipment``
     # (armor and Shields listed there are worn). Martial Arts needs neither.
     worn_armor: WornArmor | None = None
@@ -219,6 +222,7 @@ class Combatant(BaseModel):
     # activities can gate on it. ``None`` for monsters / NPCs /
     # fixtures / PCs a host records without a subclass.
     subclass_slug: str | None = None
+    subclasses: dict[str, str] = Field(default_factory=dict, exclude_if=lambda value: not value)
     # SRD §Species — species slug for PCs (e.g. "orc", "dragonborn"). Copied
     # from ``PartyMemberSpec.species_slug`` at start_combat so species-feature
     # activities resolve through the same USE_FEATURE repertoire gate as
