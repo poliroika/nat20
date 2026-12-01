@@ -833,6 +833,96 @@
     "ability": "",
     "progression": "none"
   },
+  "starting_equipment": [
+    {
+      "_id": "H3jVZpWr5rfZX6BH",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "a5uNZ5i3Wkr3ArSg",
+      "count": null,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmLeatherArm",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "uguY1ICYVysI5FNd",
+      "count": 2,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepDagger0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "0fHs18tKJmqxQtqv",
+      "count": null,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepShortsword",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "G09ulNZRrt29qgTU",
+      "count": null,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepShortbow00",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "linked"
+    },
+    {
+      "_id": "6xP9mFhLJOLLE9xt",
+      "count": 20,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbamoArrows0000",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "xHDA0B0GHJuDOF4f",
+      "count": null,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagQuiver00000",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "linked"
+    },
+    {
+      "_id": "gczRNKxoXd20eUTQ",
+      "count": null,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbtulThievesToo",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "linked"
+    },
+    {
+      "_id": "4tEh3PUpH9nhT646",
+      "count": null,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagBurglarsPac",
+      "requiresProficiency": false,
+      "sort": 900000,
+      "type": "linked"
+    },
+    {
+      "_id": "6DenAQ9zLnDOTxZD",
+      "count": 8,
+      "group": "H3jVZpWr5rfZX6BH",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 1000000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "thief"
   ],

@@ -10,7 +10,7 @@ host decode per-type ``configuration`` from there.
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, Field, field_serializer
 
@@ -80,6 +80,8 @@ class Class(BaseModel):
     hit_die: HitDie
     primary_ability: PrimaryAbility
     spellcasting: Spellcasting
+    starting_equipment: list[dict[str, Any]] = Field(default_factory=list)
+    """Ordered Foundry groups, item references, quantities and alternatives."""
     wealth: str = ""
     """Starting wealth roll (e.g. ``5d4 * 10``). Foundry ships it as a free
     string; a consumer parses it if needed."""

@@ -722,6 +722,69 @@
     "ability": "wis",
     "progression": "full"
   },
+  "starting_equipment": [
+    {
+      "_id": "hRVywVtYMIyj47LI",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "bGGpwQNPkEm90Aak",
+      "count": null,
+      "group": "hRVywVtYMIyj47LI",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmChainShirt",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "XN2TO8Ned2z0tGU1",
+      "count": null,
+      "group": "hRVywVtYMIyj47LI",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmShield0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "2TqR6FTmfE5pF3uU",
+      "count": null,
+      "group": "hRVywVtYMIyj47LI",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepMace000000",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "DJWicB3geFrbTgwZ",
+      "count": null,
+      "group": "hRVywVtYMIyj47LI",
+      "key": "holy",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "focus"
+    },
+    {
+      "_id": "svexQM2NoMbtszQz",
+      "count": null,
+      "group": "hRVywVtYMIyj47LI",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagPriestsPack",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "SM5Tru74IHIrgmjJ",
+      "count": 7,
+      "group": "hRVywVtYMIyj47LI",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "life"
   ],

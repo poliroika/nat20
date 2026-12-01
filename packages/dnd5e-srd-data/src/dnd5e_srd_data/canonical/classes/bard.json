@@ -752,6 +752,60 @@
     "ability": "cha",
     "progression": "full"
   },
+  "starting_equipment": [
+    {
+      "_id": "tWEfE6HLPbiS0OtF",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "AND"
+    },
+    {
+      "_id": "fEcFnfooD7rSDdEI",
+      "count": null,
+      "group": "tWEfE6HLPbiS0OtF",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmLeatherArm",
+      "requiresProficiency": false,
+      "sort": 225000,
+      "type": "linked"
+    },
+    {
+      "_id": "JbNtnwGItIy5pcr1",
+      "count": 2,
+      "group": "tWEfE6HLPbiS0OtF",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepDagger0000",
+      "requiresProficiency": false,
+      "sort": 231250,
+      "type": "linked"
+    },
+    {
+      "_id": "0jBNM2wEEVNN4DBt",
+      "count": null,
+      "group": "tWEfE6HLPbiS0OtF",
+      "key": "music",
+      "requiresProficiency": false,
+      "sort": 237500,
+      "type": "tool"
+    },
+    {
+      "_id": "X63sE2GlxSzKzUho",
+      "count": null,
+      "group": "tWEfE6HLPbiS0OtF",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagEntertainer",
+      "requiresProficiency": false,
+      "sort": 475000,
+      "type": "linked"
+    },
+    {
+      "_id": "WMhogYYNWoJmO3k6",
+      "count": 19,
+      "group": "tWEfE6HLPbiS0OtF",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "lore"
   ],

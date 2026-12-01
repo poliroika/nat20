@@ -925,6 +925,96 @@
     "ability": "wis",
     "progression": "half"
   },
+  "starting_equipment": [
+    {
+      "_id": "WFIcVPxUX9AVm6Bi",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "Xd5dGKrCFOma0tff",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmStuddedLea",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "QSWlS6rRuZ0EEv82",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepScimitar00",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "tsVTDYKzuaFj9Ml9",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepShortsword",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "5T06wPne6AU3Rrsa",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepLongbow000",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "linked"
+    },
+    {
+      "_id": "5xYjLDFChJSP5ygy",
+      "count": 20,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbamoArrows0000",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "rXPrZLCycIgTF1bs",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagQuiver00000",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "linked"
+    },
+    {
+      "_id": "9UhnUjgaVE5NlAEw",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "druidic",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "focus"
+    },
+    {
+      "_id": "3BV41WTrCIy6HLHS",
+      "count": null,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagExplorersPa",
+      "requiresProficiency": false,
+      "sort": 900000,
+      "type": "linked"
+    },
+    {
+      "_id": "Rpvzjvy76WfbCkxs",
+      "count": 7,
+      "group": "WFIcVPxUX9AVm6Bi",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 1000000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "hunter"
   ],

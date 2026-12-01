@@ -1029,6 +1029,78 @@
     "ability": "cha",
     "progression": "pact"
   },
+  "starting_equipment": [
+    {
+      "_id": "HNL3GVldnPCsg4BR",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "E16bWj9PWbA3ZDHF",
+      "count": null,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmLeatherArm",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "c2w1NtOevecavhT1",
+      "count": null,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepSickle0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "cbnBTbycZMQuhcSY",
+      "count": 2,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepDagger0000",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "O8EoDIxQhPCa9Y1L",
+      "count": null,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "Compendium.dnd5e.equipment24.Item.phbafcOrb0000000",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "azIjGwebr4IUGOUW",
+      "count": null,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagBook0000000",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "linked"
+    },
+    {
+      "_id": "QtlLMEGt8LF296xx",
+      "count": null,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagScholarsPac",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "linked"
+    },
+    {
+      "_id": "KqxMWGbayv1QRIDV",
+      "count": 15,
+      "group": "HNL3GVldnPCsg4BR",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 900000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "fiend"
   ],

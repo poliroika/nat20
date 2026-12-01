@@ -712,6 +712,67 @@
     "ability": "cha",
     "progression": "full"
   },
+  "starting_equipment": [
+    {
+      "_id": "pR0mEuxe1qPdiMXB",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "qlvsOcz6euiRnNL3",
+      "count": null,
+      "group": "pR0mEuxe1qPdiMXB",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepSpear00000",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "A2PetGWTbbmothUy",
+      "count": 2,
+      "group": "pR0mEuxe1qPdiMXB",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepDagger0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "C1ovxcWZDF54nw08",
+      "group": "pR0mEuxe1qPdiMXB",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "OR"
+    },
+    {
+      "_id": "zmwYHbS3JVzU8FXX",
+      "count": null,
+      "group": "C1ovxcWZDF54nw08",
+      "key": "Compendium.dnd5e.equipment24.Item.phbafcCrystal000",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "LgbG4QYKBQTlDhOd",
+      "count": null,
+      "group": "pR0mEuxe1qPdiMXB",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagDungeoneers",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "linked"
+    },
+    {
+      "_id": "mXGHdwbuSIEboiMy",
+      "count": 28,
+      "group": "pR0mEuxe1qPdiMXB",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "draconic"
   ],

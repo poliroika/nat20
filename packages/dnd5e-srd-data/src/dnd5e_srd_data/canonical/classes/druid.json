@@ -877,6 +877,85 @@
     "ability": "wis",
     "progression": "full"
   },
+  "starting_equipment": [
+    {
+      "_id": "SE7gQkJVBVBLku2Z",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "rkPZmPWx6nzImWwC",
+      "count": null,
+      "group": "SE7gQkJVBVBLku2Z",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmLeatherArm",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "9zoKn2Wfan8s4Zrw",
+      "count": null,
+      "group": "SE7gQkJVBVBLku2Z",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmShield0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "CVZKjmb4PIYJViPx",
+      "count": null,
+      "group": "SE7gQkJVBVBLku2Z",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepSickle0000",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "LSQ0jJVeVhuSyjFF",
+      "group": "SE7gQkJVBVBLku2Z",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "OR"
+    },
+    {
+      "_id": "QSpEE9Vk7jat3iJF",
+      "count": null,
+      "group": "LSQ0jJVeVhuSyjFF",
+      "key": "Compendium.dnd5e.equipment24.Item.phbafcStaffalsoa",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "linked"
+    },
+    {
+      "_id": "anr8GUJzm5gPRqAR",
+      "count": null,
+      "group": "SE7gQkJVBVBLku2Z",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagExplorersPa",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "f6RriL1CTIForH9O",
+      "count": null,
+      "group": "SE7gQkJVBVBLku2Z",
+      "key": "Compendium.dnd5e.equipment24.Item.phbtulHerbalismK",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "linked"
+    },
+    {
+      "_id": "lSik2V9Hely7gsff",
+      "count": 9,
+      "group": "SE7gQkJVBVBLku2Z",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 900000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "land"
   ],

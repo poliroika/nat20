@@ -851,6 +851,78 @@
     "ability": "cha",
     "progression": "half"
   },
+  "starting_equipment": [
+    {
+      "_id": "55QxZJqMqe2yhcIx",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "CMW1osn8yyeBlaFN",
+      "count": null,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmChainMail0",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "DetedjFDDGEZPfHF",
+      "count": null,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmShield0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "2bS7ztlTwaWy3vBR",
+      "count": null,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepLongsword0",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "ah68oZH9CElaDWV7",
+      "count": 6,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepJavelin000",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "linked"
+    },
+    {
+      "_id": "RDI84jZHYTkZIB8k",
+      "count": null,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "holy",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "focus"
+    },
+    {
+      "_id": "QtswKbw3wDtJyho7",
+      "count": null,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagPriestsPack",
+      "requiresProficiency": false,
+      "sort": 650000,
+      "type": "linked"
+    },
+    {
+      "_id": "YWOqClo8j5g8L4Ml",
+      "count": 9,
+      "group": "55QxZJqMqe2yhcIx",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 750000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "devotion"
   ],
