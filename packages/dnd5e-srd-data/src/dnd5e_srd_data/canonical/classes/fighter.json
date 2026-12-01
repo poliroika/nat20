@@ -1041,6 +1041,155 @@
     "ability": "",
     "progression": "none"
   },
+  "starting_equipment": [
+    {
+      "_id": "bT680hdYfCJkbk1M",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "OR"
+    },
+    {
+      "_id": "NgcVsnjvVJsL3xLw",
+      "group": "bT680hdYfCJkbk1M",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "AND"
+    },
+    {
+      "_id": "2AgjcVGUTGP1cqCS",
+      "count": null,
+      "group": "NgcVsnjvVJsL3xLw",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmChainMail0",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "B4b5Em0xc9EDUtan",
+      "count": null,
+      "group": "NgcVsnjvVJsL3xLw",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepGreatsword",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "linked"
+    },
+    {
+      "_id": "eMuasr6qhYhh0zsn",
+      "count": null,
+      "group": "NgcVsnjvVJsL3xLw",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepFlail00000",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "iLcbTWDnJuSDtfC1",
+      "count": 8,
+      "group": "NgcVsnjvVJsL3xLw",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepJavelin000",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "linked"
+    },
+    {
+      "_id": "HXnWybFbmiQJ7jxw",
+      "count": null,
+      "group": "NgcVsnjvVJsL3xLw",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagDungeoneers",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "linked"
+    },
+    {
+      "_id": "a1YXCzXv1aGDIw86",
+      "count": 4,
+      "group": "NgcVsnjvVJsL3xLw",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 1600000,
+      "type": "currency"
+    },
+    {
+      "_id": "mXHlWriN3u7VGUmQ",
+      "group": "bT680hdYfCJkbk1M",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "AND"
+    },
+    {
+      "_id": "07VK1qiy28AWgHWE",
+      "count": null,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbarmStuddedLea",
+      "requiresProficiency": false,
+      "sort": 900000,
+      "type": "linked"
+    },
+    {
+      "_id": "q8p43JwNYPAJFk0v",
+      "count": null,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepScimitar00",
+      "requiresProficiency": false,
+      "sort": 1000000,
+      "type": "linked"
+    },
+    {
+      "_id": "Z0BQ8xiUO9TdCpeY",
+      "count": null,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepShortsword",
+      "requiresProficiency": false,
+      "sort": 1100000,
+      "type": "linked"
+    },
+    {
+      "_id": "7UT2I5hEuyETwaw8",
+      "count": null,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepLongbow000",
+      "requiresProficiency": false,
+      "sort": 1200000,
+      "type": "linked"
+    },
+    {
+      "_id": "RAZO2ywuqreGQheI",
+      "count": 20,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbamoArrows0000",
+      "requiresProficiency": false,
+      "sort": 1300000,
+      "type": "linked"
+    },
+    {
+      "_id": "jzEWEiEKl0djfd2u",
+      "count": null,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagQuiver00000",
+      "requiresProficiency": false,
+      "sort": 1400000,
+      "type": "linked"
+    },
+    {
+      "_id": "gf3zQAZHgglaMuN1",
+      "count": null,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagDungeoneers",
+      "requiresProficiency": false,
+      "sort": 1500000,
+      "type": "linked"
+    },
+    {
+      "_id": "N6FXv4CBSpxAodCH",
+      "count": 11,
+      "group": "mXHlWriN3u7VGUmQ",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 1700000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "champion"
   ],

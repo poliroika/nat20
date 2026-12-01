@@ -522,6 +522,67 @@
     "ability": "int",
     "progression": "full"
   },
+  "starting_equipment": [
+    {
+      "_id": "zcKhKDfR6l9mjjo0",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "Ac2gEqPAS8Y0xgxs",
+      "count": 2,
+      "group": "zcKhKDfR6l9mjjo0",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepDagger0000",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "lVKJqhzrzUJbCutg",
+      "group": "zcKhKDfR6l9mjjo0",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "OR"
+    },
+    {
+      "_id": "WuhfdgDOMfGFoprm",
+      "count": null,
+      "group": "lVKJqhzrzUJbCutg",
+      "key": "Compendium.dnd5e.equipment24.Item.phbafcStaffalsoa",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "01FYjSGd8b9I8peX",
+      "count": null,
+      "group": "zcKhKDfR6l9mjjo0",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagRobe0000000",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "ipKkaDAn6KnKgpVH",
+      "count": null,
+      "group": "zcKhKDfR6l9mjjo0",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagScholarsPac",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "linked"
+    },
+    {
+      "_id": "xxd2IhkKWk9bmLjp",
+      "count": 5,
+      "group": "zcKhKDfR6l9mjjo0",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "evoker"
   ],

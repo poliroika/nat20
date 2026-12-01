@@ -875,6 +875,51 @@
     "ability": "",
     "progression": "none"
   },
+  "starting_equipment": [
+    {
+      "_id": "0Yx0DOCxeeNYZw7n",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "AND"
+    },
+    {
+      "_id": "EFPVIxAZ7F488Wt8",
+      "count": null,
+      "group": "0Yx0DOCxeeNYZw7n",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagExplorersPa",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "CF9oDnOKVLy0OehZ",
+      "count": 4,
+      "group": "0Yx0DOCxeeNYZw7n",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepHandaxe000",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "linked"
+    },
+    {
+      "_id": "ubIakV0ZwY5Av8bB",
+      "count": 1,
+      "group": "0Yx0DOCxeeNYZw7n",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepGreataxe00",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "linked"
+    },
+    {
+      "_id": "Xc0Dsr2G1lJ6yLsY",
+      "count": 15,
+      "group": "0Yx0DOCxeeNYZw7n",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "berserker"
   ],

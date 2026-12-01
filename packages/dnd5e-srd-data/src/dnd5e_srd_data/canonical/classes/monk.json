@@ -844,6 +844,76 @@
     "ability": "",
     "progression": "none"
   },
+  "starting_equipment": [
+    {
+      "_id": "z3xcULs5Q70zNQ2D",
+      "group": "",
+      "requiresProficiency": false,
+      "sort": 100000,
+      "type": "AND"
+    },
+    {
+      "_id": "O0MjTQnMYC8Xq3AM",
+      "count": null,
+      "group": "z3xcULs5Q70zNQ2D",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepSpear00000",
+      "requiresProficiency": false,
+      "sort": 200000,
+      "type": "linked"
+    },
+    {
+      "_id": "0ZcOXGUX7x39CPpk",
+      "count": 5,
+      "group": "z3xcULs5Q70zNQ2D",
+      "key": "Compendium.dnd5e.equipment24.Item.phbwepDagger0000",
+      "requiresProficiency": false,
+      "sort": 300000,
+      "type": "linked"
+    },
+    {
+      "_id": "ncjqhMc9uV04Fsot",
+      "group": "z3xcULs5Q70zNQ2D",
+      "requiresProficiency": false,
+      "sort": 400000,
+      "type": "OR"
+    },
+    {
+      "_id": "OXoYOVMKJDenBZFc",
+      "count": null,
+      "group": "ncjqhMc9uV04Fsot",
+      "key": "art",
+      "requiresProficiency": false,
+      "sort": 500000,
+      "type": "tool"
+    },
+    {
+      "_id": "RF2oOqFXh93aM6dA",
+      "count": null,
+      "group": "ncjqhMc9uV04Fsot",
+      "key": "music",
+      "requiresProficiency": false,
+      "sort": 600000,
+      "type": "tool"
+    },
+    {
+      "_id": "YZ87ItdbDaRpBDQ2",
+      "count": null,
+      "group": "z3xcULs5Q70zNQ2D",
+      "key": "Compendium.dnd5e.equipment24.Item.phbagExplorersPa",
+      "requiresProficiency": false,
+      "sort": 700000,
+      "type": "linked"
+    },
+    {
+      "_id": "LFeGHcHHhv8YPetO",
+      "count": 11,
+      "group": "z3xcULs5Q70zNQ2D",
+      "key": "gp",
+      "requiresProficiency": false,
+      "sort": 800000,
+      "type": "currency"
+    }
+  ],
   "subclass_identifiers": [
     "hand"
   ],

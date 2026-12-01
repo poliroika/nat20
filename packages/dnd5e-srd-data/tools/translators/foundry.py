@@ -2738,6 +2738,13 @@ def _spellcasting(system: dict[str, Any]) -> Spellcasting:
     )
 
 
+def _starting_equipment(system: dict[str, Any]) -> list[dict[str, Any]]:
+    entries = system.get("startingEquipment")
+    if not isinstance(entries, list):
+        return []
+    return [entry for entry in entries if isinstance(entry, dict)]
+
+
 def translate_class_yaml(
     yaml_path: Path,
     *,
@@ -2756,6 +2763,7 @@ def translate_class_yaml(
         primary_ability=_primary_ability(system),
         spellcasting=_spellcasting(system),
         wealth=str(system.get("wealth") or ""),
+        starting_equipment=_starting_equipment(system),
         saving_throws=_class_saving_throws(advancement),
         subclass_identifiers=_class_subclass_identifiers(advancement),
         advancement=advancement,
@@ -2942,12 +2950,6 @@ def translate_background_yaml(
     system = doc.get("system") or {}
     advancement = _advancement(system)
     skills, tools = _background_proficiencies(advancement)
-    starting_equipment_raw = system.get("startingEquipment") or []
-    starting_equipment = (
-        [e for e in starting_equipment_raw if isinstance(e, dict)]
-        if isinstance(starting_equipment_raw, list)
-        else []
-    )
     return Background(
         slug=_slug(doc, yaml_path),
         name=_name(doc),
@@ -2957,7 +2959,7 @@ def translate_background_yaml(
         tool_proficiencies=tools,
         languages=_background_languages(advancement),
         starting_feat_slug=_background_starting_feat_slug(advancement, yaml_path),
-        starting_equipment=starting_equipment,
+        starting_equipment=_starting_equipment(system),
         wealth=str(system.get("wealth") or ""),
         provenance=_provenance(yaml_path, ingest_date, ingest_version),
         review=ReviewState(),

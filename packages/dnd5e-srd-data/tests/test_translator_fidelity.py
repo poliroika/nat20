@@ -689,6 +689,14 @@ FIDELITY_CHECKS: dict[str, list[FidelityCheck]] = {
             ),
         ),
         FidelityCheck(
+            name="class starting equipment preserves grouped choices and quantities",
+            foundry_predicate=lambda d: bool((d.get("system") or {}).get("startingEquipment")),
+            canonical_assertion=lambda y, c: (
+                c.get("starting_equipment") == y["system"]["startingEquipment"]
+            ),
+            diagnostic=lambda y, c: "starting equipment differs from class source",
+        ),
+        FidelityCheck(
             name="class wealth preserved when set",
             foundry_predicate=lambda d: bool((d.get("system") or {}).get("wealth")),
             canonical_assertion=lambda y, c: (
